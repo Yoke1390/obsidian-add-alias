@@ -1,0 +1,9 @@
+{
+	"id": "add-alias",
+	"name": "Add Alias",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Add aliases to the current note's frontmatter via a quick input prompt.",
+	"author": "Yoke1390",
+	"isDesktopOnly": false
+}
