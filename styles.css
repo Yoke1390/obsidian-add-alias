@@ -1,0 +1,15 @@
+.add-alias-input {
+	display: block;
+	width: 100%;
+	margin-top: 6px;
+}
+
+.add-alias-input:first-child {
+	margin-top: 0;
+}
+
+.add-alias-hint {
+	margin-top: 8px;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}

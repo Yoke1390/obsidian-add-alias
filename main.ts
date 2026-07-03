@@ -29,18 +29,16 @@ class AddAliasModal extends Modal {
 	}
 
 	onOpen() {
-		const { contentEl } = this;
-		this.setTitle(`Add alias: ${this.file.basename}`);
+		const { contentEl, titleEl } = this;
+		titleEl.setText(`Add alias: ${this.file.basename}`);
 
-		this.inputsEl = contentEl.createDiv();
+		this.inputsEl = contentEl.createDiv({ cls: "add-alias-inputs" });
 		this.addInput();
 
-		const hintEl = contentEl.createEl("div", {
+		contentEl.createDiv({
+			cls: "add-alias-hint",
 			text: "Enter to confirm · Shift+Enter to add another alias",
 		});
-		hintEl.style.marginTop = "8px";
-		hintEl.style.fontSize = "var(--font-ui-smaller)";
-		hintEl.style.color = "var(--text-muted)";
 	}
 
 	onClose() {
@@ -49,12 +47,9 @@ class AddAliasModal extends Modal {
 
 	private addInput() {
 		const input = this.inputsEl.createEl("input", {
-			type: "text",
-			placeholder: "Alias",
+			cls: "add-alias-input",
+			attr: { type: "text", placeholder: "Alias" },
 		});
-		input.style.display = "block";
-		input.style.width = "100%";
-		input.style.marginTop = "6px";
 
 		input.addEventListener("keydown", (event: KeyboardEvent) => {
 			// Ignore Enter that confirms an IME composition (e.g. Japanese input)
